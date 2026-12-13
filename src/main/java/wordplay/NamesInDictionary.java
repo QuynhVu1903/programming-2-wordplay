@@ -1,6 +1,9 @@
 package wordplay;
 
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import wordplay.io.DictionaryReader;
 import wordplay.io.NamesReader;
@@ -11,19 +14,24 @@ public class NamesInDictionary {
     private static List<String> finnishWords = DictionaryReader.readFinnishWords();
 
     public static void main(String[] args) {
-        /*
-         * Implement a program that prints all Finnish names that are also
-         * found in the Finnish dictionary.
-         *
-         * You can use the finnishNames and finnishWords variables defined above
-         * as the data set you need to process. Notice that the words are in lower case
-         * but the names are not. The names can contain duplicates, as there are several
-         * unisex names in the data set.
-         *
-         * Try to make your program as efficient as possible. A good goal is to have
-         * the program run in tenths of a second.
-         *
-         * Good luck!
-         */
+        // HashSet tra cứu nhanh (trung bình O(1))
+        Set<String> words = new HashSet<>();
+        for (String word : finnishWords) {
+            words.add(word.toLowerCase());
+        }
+
+        // Loại tên trùng (tên dùng cho cả nam và nữ), giữ nguyên thứ tự
+        Set<String> uniqueNames = new LinkedHashSet<>(finnishNames);
+
+        int count = 0;
+        for (String name : uniqueNames) {
+            // Từ trong từ điển viết thường, còn tên viết hoa chữ cái đầu
+            if (words.contains(name.toLowerCase())) {
+                System.out.println(name);
+                count++;
+            }
+        }
+
+        System.out.println("Found " + count + " names.");
     }
 }
